@@ -133,10 +133,10 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertEqual(workflow.count("ref: ${{ github.sha }}"), 3)
         self.assertEqual(workflow.count("GH_TOKEN: ${{ github.token }}"), 2)
         self.assertIn("group: release-publication\n  cancel-in-progress: false", workflow)
-        self.assertIn("needs: [version, build-windows]", workflow)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", workflow)
         self.assertIn("needs: version", workflow)
         gates = ["validate source and publication availability", "build x64",
-                 "upload windows binaries", "download windows binaries",
+                 "upload unsigned windows binary", "download signed windows binary",
                  "import Developer ID certificate", "store notarytool credentials",
                  "build macOS plugin (universal)", "verify universal binary",
                  "merge Windows binaries into the bundle", "- name: codesign",
